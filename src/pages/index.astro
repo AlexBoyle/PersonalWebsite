@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import profile from "../assets/profile.jpg";
+import Base from "../layouts/Base.astro";
+import { site, services } from "../data/site";
+---
+
+<Base title="Alex Boyle LLC | Software consulting in Chicago" description="Alex Boyle LLC builds custom software for small companies. Based in Chicago, IL.">
+	<div class="hero">
+		<div>
+			<h1 class="plain">Alex Boyle LLC</h1>
+			<p class="tagline">Software for the work your business runs on.</p>
+			<p class="about">I'm a software consultant in Chicago. I build and replace software for small companies.</p>
+		</div>
+		<Image src={profile} alt="Alex Boyle" widths={[240, 480]} sizes="240px" width={480} loading="eager" />
+	</div>
+
+	<section class="split" aria-labelledby="work">
+		<h2 id="work">Recent work</h2>
+		<div>
+			<p><strong>Legacy transformation</strong> for an environmental monitoring company</p>
+			<p style="margin-top:6px">Replaced an older reporting system with a modern web-based one that brings in data, supports quality review, and produces reports. It is in daily use.</p>
+		</div>
+	</section>
+
+	<section class="split" aria-labelledby="specialties">
+		<h2 id="specialties">What I specialize in</h2>
+		<div>
+			<div class="services">
+				{services.map((s) => (
+					<div><h3 class="small">{s.title}</h3><p class="muted">{s.text}</p></div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="split" aria-labelledby="how">
+		<h2 id="how">How I work</h2>
+		<div>
+			<p>We start by meeting to look at what you need and how your company works today. I build around that.</p>
+			<p style="margin-top:12px">I price by the project or feature. We agree on timing, documentation and support before work starts.</p>
+			<p style="margin-top:12px">Normally, code is handed over as work is completed, so there's no subscription to keep paying. If you'd rather have me run the infrastructure or software for you, we can arrange that.</p>
+		</div>
+	</section>
+
+	<section class="split" aria-labelledby="contact">
+		<h2 id="contact">Contact</h2>
+		<div>
+			<p>If you have a project in mind or would like to connect, please reach out to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+		</div>
+	</section>
+</Base>

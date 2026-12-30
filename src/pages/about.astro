@@ -1,0 +1,24 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import profile from "../assets/profile.jpg";
+---
+
+<Base title="About Alex Boyle | Software engineer" description="Alex Boyle is a software engineer and consultant in Chicago, IL.">
+	<div class="intro">
+		<div>
+			<h1>Alex Boyle</h1>
+			<p class="lead">Software engineer and consultant in Chicago.</p>
+			<div class="prose">
+				<p>I bring over 10 years of professional software experience to my work with small companies. Much of it comes from Capital One and CME Group, where systems have to be reliable and recover quickly when something goes wrong. I build with that same care for my own clients.</p>
+				<p>At Capital One, where I still work, my team runs the website where partner companies see reports on their credit card programs. I led its redesign from the first design through delivery, and we made the switch without disrupting the people using it. I then led the project to bring it into a larger application, so partners have one portal instead of several. I also led the build of a secure sign-in system that many partners share, and set up monitoring that has caught real outages and alerted the team.</p>
+				<p>Before that, I was at CME Group, working on the software its clearing house uses to track the collateral that large trading firms put up to back their trades. An end-of-day process there was taking too long, so I led a redesign that handles many firms at the same time. I also made it possible for firms to use gold bullion as collateral, and built payment messages that follow international banking standards.</p>
+				<p>Through Alex Boyle LLC, I bring that experience to smaller companies. My latest project replaced an environmental monitoring company's older reporting system with a modern web-based one. They use it every day, and it's designed so they can add new customers as they grow.</p>
+			</div>
+			<div class="actions">
+				<a class="button" href="/resume">View resume</a>
+			</div>
+		</div>
+		<Image src={profile} alt="Alex Boyle on a hiking trail" widths={[280, 560]} sizes="280px" width={560} loading="eager" />
+	</div>
+</Base>

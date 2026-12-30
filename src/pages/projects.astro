@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import { projects } from "../data/projects";
+import { site } from "../data/site";
+---
+
+<Base title="Projects | Alex Boyle" description="Personal software projects by Alex Boyle, including a custom 2D game engine.">
+	<h1>Projects</h1>
+	<p class="lead">Things I build on my own time. More on <a href={site.github}>GitHub</a>.</p>
+	<div class="rows section">
+		{projects.map((p) => (
+			<article class="row">
+				<div><h2 style="font-size:1.1rem">{p.name}</h2><p class="meta">{p.tech}</p></div>
+				<div>
+					<p>{p.text}</p>
+					{p.points && <ul>{p.points.map((x) => <li>{x}</li>)}</ul>}
+					{p.link && <p style="margin-top:12px"><a href={p.link} aria-label={`${p.name} source code`}>Source code</a></p>}
+				</div>
+			</article>
+		))}
+	</div>
+</Base>

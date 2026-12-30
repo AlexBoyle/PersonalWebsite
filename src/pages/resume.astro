@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import experience from "../data/experience.json";
+import { skills } from "../data/site";
+
+interface Job {
+	position: string;
+	company: string;
+	location: string;
+	date: string;
+	tech?: string;
+	groups: { name?: string; points: string[] }[];
+}
+const jobs: Job[] = experience;
+---
+
+<Base title="Resume | Alex Boyle" description="Experience, skills and education of Alex Boyle, full stack software engineer in Chicago, IL.">
+	<h1>Resume</h1>
+	<div class="actions"><a class="button" href="/Resume.pdf">Download PDF</a></div>
+
+	<section class="section" aria-labelledby="experience">
+		<h2 id="experience">Experience</h2>
+		<div class="rows">
+			{jobs.map((job) => (
+				<article class="row">
+					<div>
+						<h3>{job.company}</h3>
+						<p>{job.position}</p>
+						<p class="meta">{job.date}<br />{job.location}</p>
+					</div>
+					<div>
+						{job.groups.map((g) => (
+							<>
+								{g.name && <h4>{g.name}</h4>}
+								<ul>{g.points.map((x) => <li>{x}</li>)}</ul>
+							</>
+						))}
+						{job.tech && <p class="meta" style="margin-top:14px">{job.tech}</p>}
+					</div>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section class="section" aria-labelledby="projects">
+		<h2 id="projects">Projects</h2>
+		<p>Custom 2D game engine in C#, MonoGame, HLSL and Vulkan. <a href="/projects">See this and other projects</a></p>
+	</section>
+
+	<section class="section" aria-labelledby="skills">
+		<h2 id="skills">Skills</h2>
+		<div class="rows">
+			{skills.map((s) => <div class="row"><h3>{s.name}</h3><p class="muted">{s.items}</p></div>)}
+		</div>
+	</section>
+
+	<section class="section" aria-labelledby="education">
+		<h2 id="education">Education</h2>
+		<p>B.S. in Computer Science, Northern Illinois University, May 2019</p>
+	</section>
+</Base>

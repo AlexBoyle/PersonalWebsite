@@ -1,49 +1,29 @@
 {
-	"name": "Personal Website",
-	"version": "0.0.1",
-	"private": true,
-	"dependencies": {
-		"@emotion/react": "latest",
-		"@emotion/styled": "latest",
-		"@mui/material": "latest",
-		"@testing-library/jest-dom": "latest",
-		"@testing-library/react": "latest",
-		"@testing-library/user-event": "latest",
-		"prettier": "latest",
-		"react": "latest",
-		"react-device-detect": "latest",
-		"react-dom": "latest",
-		"react-icons": "latest",
-		"react-router-dom": "latest",
-		"react-scripts": "^5.0.1",
-		"styled-components": "latest"
-	},
-	"scripts": {
-		"start": "react-scripts start",
-		"build": "react-scripts build && rm -rf ./docs/* &&  mv ./build/* docs && rm -rf ./build && cp ./docs/index.html ./docs/404.html",
-		"test": "react-scripts test",
-		"eject": "react-scripts eject",
-		"makeBetter": "npx prettier --write ."
-	},
-	"eslintConfig": {
-		"extends": [
-			"react-app",
-			"react-app/jest"
-		]
-	},
-	"browserslist": {
-		"production": [
-			">0.2%",
-			"not dead",
-			"not op_mini all"
-		],
-		"development": [
-			"last 1 chrome version",
-			"last 1 firefox version",
-			"last 1 safari version"
-		]
-	},
-	"devDependencies": {
-		"prettier": "latest"
-	}
+  "name": "alexboyle-net",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:site": "node scripts/check-site.mjs",
+    "check:privacy": "node scripts/check-privacy.mjs",
+    "icons": "node scripts/build-icons.mjs",
+    "resume": "node scripts/build-resume.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/inter": "6.0.2",
+    "astro": "7.5.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "sharp": "0.35.6",
+    "typescript": "6.0.3"
+  }
 }

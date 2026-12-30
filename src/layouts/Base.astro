@@ -1,0 +1,71 @@
+---
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+import { site, nav } from "../data/site";
+
+interface Props {
+	title: string;
+	description: string;
+	noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/");
+const canonical = new URL(path, site.url).href;
+const organization = {
+	"@context": "https://schema.org",
+	"@type": "Organization",
+	name: site.company,
+	url: site.url,
+	email: site.email,
+	founder: { "@type": "Person", name: site.person, sameAs: [site.github, site.linkedin] },
+};
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#fbfcfa" />
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
+		<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={site.company} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={`${site.url}/social.png`} />
+		<meta name="twitter:card" content="summary_large_image" />
+		{path === "/" && <script type="application/ld+json" is:inline set:html={JSON.stringify(organization)} />}
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to content</a>
+		<header class="site-header">
+			<div class="wrap">
+				<a class="wordmark" href="/">Alex Boyle <span>LLC</span></a>
+				<nav aria-label="Main">
+					{nav.map((item) => (
+						<a href={item.href} aria-current={path === item.href ? "page" : undefined}>{item.label}</a>
+					))}
+				</nav>
+			</div>
+		</header>
+		<main id="main" class="wrap"><slot /></main>
+		<footer class="site-footer">
+			<div class="wrap">
+				<p>&copy; {new Date().getFullYear()} {site.company}, {site.location}</p>
+				<p>
+					<a href={`mailto:${site.email}`}>Email</a>
+					<a href={site.github}>GitHub</a>
+					<a href={site.linkedin}>LinkedIn</a>
+				</p>
+			</div>
+		</footer>
+	</body>
+</html>

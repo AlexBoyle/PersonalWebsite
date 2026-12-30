@@ -21,7 +21,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-package-lock.json
 .idea/
 .vs
 out/
@@ -33,3 +32,10 @@ resume/contact.tex
 
 *.aux
 *.out
+
+# Astro
+/dist/
+/.astro/
+
+# private scratch notes, never pushed
+/localDocs/

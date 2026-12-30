@@ -1,0 +1,123 @@
+[
+  {
+    "position": "Software Consultant",
+    "company": "Alex Boyle LLC",
+    "location": "Chicago, IL",
+    "date": "Jul 2025 – Present",
+    "groups": [
+      {
+        "name": "Environmental data platform for an environmental monitoring company",
+        "points": [
+          "Built a full-stack replacement (React, Python/Flask, MongoDB) for an older reporting system, now in daily use",
+          "Brings in data, supports quality review, and produces automated reports"
+        ]
+      }
+    ]
+  },
+  {
+    "position": "Sr. Associate (Full Stack Engineer)",
+    "company": "Capital One",
+    "location": "Chicago, IL",
+    "date": "Jun 2022 – Present",
+    "groups": [
+      {
+        "points": [
+          "Led the re-architecture of the Capital One Partner Portal (COPP) from a monolithic ECS service to a decoupled CloudFront/ECS Fargate architecture with zero user disruption; authored the technical design doc, secured buy-in across multiple levels of management, and ran the project from design to delivery",
+          "Own the technical architecture of COPP: a React front end on CloudFront, a Java/Spring backend and Nginx router on ECS Fargate, a Redis cache, and a Postgres database, fully hosted on AWS",
+          "Led the project to rebuild COPP as a micro frontend within a larger React application, organizing the work across a small team and giving partners one portal instead of several",
+          "Serve as the technical point of contact across upstream data teams and the QuickSight/Tableau/ThoughtSpot platform teams, aligning architecture and integration decisions for reporting delivered via Tableau, QuickSight, and RStudio/Posit",
+          "Led the implementation of multi-tenant OAuth2 sign-in for partners with Auth0, replacing legacy SSO, then re-architected it for the new micro frontend",
+          "Planned and led a lift-and-shift migration of the application and its data to a new AWS account, minimizing downtime and data-integrity risk",
+          "Established an observability strategy with multiple New Relic synthetic monitors to proactively detect service outages; has caught multiple real incidents",
+          "Automated data-integrity validation with a scheduled AWS Lambda that checks upstream report generation and Snowflake table integrity"
+        ]
+      }
+    ],
+    "tech": "React, CloudFront, Java, Spring, ECS Fargate, Nginx, Redis, Postgres, AWS, Auth0, New Relic, Snowflake"
+  },
+  {
+    "position": "Software Engineer",
+    "company": "CME Group",
+    "location": "Chicago, IL",
+    "date": "Jun 2019 – Jun 2022",
+    "groups": [
+      {
+        "points": [
+          "Worked in the clearing house on a Java/JSP application (internal servers, SQL database) that processed end-of-day collateral and collateral movement for large trading partners",
+          "Implemented SWIFT wire generation in accordance with ISO 20022 and ISO 15022",
+          "Led the re-architecture of end-of-day processing to a multithreaded model, resolving timing failures as processing outgrew its batch window",
+          "Extended the application to accept gold bullion as collateral, integrating trader-held certificates into collateral totals"
+        ]
+      }
+    ],
+    "tech": "Java, JSP, SQL"
+  },
+  {
+    "position": "Teaching Assistant, Principles of Operating Systems",
+    "company": "Northern Illinois University",
+    "location": "DeKalb, IL",
+    "date": "Jan 2019 – May 2019",
+    "groups": []
+  },
+  {
+    "position": "Software Engineer Intern",
+    "company": "Discover Financial Services",
+    "location": "DeKalb, IL",
+    "date": "Aug 2018 – May 2019",
+    "groups": [
+      {
+        "points": [
+          "Set up and maintained AWS containers to provide a CI pipeline for a Vendor Tracking Application"
+        ]
+      },
+      {
+        "name": "Projects",
+        "points": [
+          "Developed a system to track and organize thousands of third-party interactions"
+        ]
+      }
+    ],
+    "tech": "GitHub, AWS, NodeJS, AngularJS, Spring"
+  },
+  {
+    "position": "Software Engineer Intern",
+    "company": "CDK Global",
+    "location": "Hoffman Estates, IL",
+    "date": "Jun 2018 – Aug 2018",
+    "groups": [
+      {
+        "points": [
+          "Improved and updated CDK's flagship CRM product, used by thousands of companies across North America",
+          "Identified workflow issues in CDK's CRM and presented possible fixes within a two-week sprint cycle"
+        ]
+      },
+      {
+        "name": "Projects",
+        "points": [
+          "Integrated an OEM's APIs into CDK's CRM to allow clients to look up financing options",
+          "Standardized visual components to reduce the amount of time spent creating or fixing pages"
+        ]
+      }
+    ],
+    "tech": "AngularJS, TypeScript, ASP.NET, Bitbucket"
+  },
+  {
+    "position": "Software Engineer (Part-time)",
+    "company": "Northern Illinois University",
+    "location": "DeKalb, IL",
+    "date": "Apr 2016 – May 2018",
+    "groups": [
+      {
+        "points": [
+          "Wrapped NIU's desking services in Docker containers to create the department's first automated CI pipeline",
+          "Rewrote backup scripts to run about 50% faster, improving the reliability of the backup system",
+          "Developed a user auditing tool to help managers file reports and prevent system abuse by front desk staff",
+          "Developed new features for the housing department to improve their workflows",
+          "Updated and supported legacy applications used by front desk staff",
+          "Investigated user-reported bugs and delivered fixes within a day"
+        ]
+      }
+    ],
+    "tech": "AngularJS, ThreeJS, Python, PHP, Docker, Fiddler, GitLab"
+  }
+]
